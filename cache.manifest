@@ -1,15 +1,16 @@
 CACHE MANIFEST
-# v1 Kenzz FW 14
+# v3 Kenzz FW 14
 
 CACHE:
 index.html
+raw13/jb.html
+raw13/jb.html?log=1&mem=1&slots=9100000&drain=12&hx1400=1&kv=1&fam=0&telemetry=0&stage3=1&stage4=1&stage5=1&stage6=1&stage7=1&stage8=1&stage9=1&stage10=1&goldhen=1&v=local-1
 raw13/core.js
 raw13/hen.bin
 raw13/hx1400_port.js
 raw13/hx_kevent.js
 raw13/hx_tables.js
 raw13/int64.js
-raw13/jb.html
 raw13/jb.js
 raw13/mem.js
 raw13/ps4_offsets.js
