@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" manifest="cache.manifest">
+<head>
+<meta charset="UTF-8">
+<title>PS4 14.00 GoldHEN Host by Kenzz</title>
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at 20% 20%, #1c1f2e 0%, #090a0f 55%, #030305 100%);
+    color: #ffffff;
+  }
+  .loader-card {
+    background: rgba(15, 16, 22, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 22px;
+    padding: 44px 56px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    max-width: 520px;
+    width: 85%;
+  }
+  .brand {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #ffffff;
+    margin: 0 0 6px 0;
+    text-transform: uppercase;
+  }
+  .sub {
+    font-size: 13px;
+    color: #a1a1aa;
+    letter-spacing: 1.5px;
+    margin: 0 0 28px 0;
+  }
+  .spinner {
+    width: 46px;
+    height: 46px;
+    border: 3px solid rgba(255, 255, 255, 0.12);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    margin: 0 auto 22px auto;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  #msgs {
+    font-size: 17px;
+    color: #f4f4f5;
+    margin: 0 0 16px 0;
+    font-weight: 500;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 0 auto 24px auto;
+    display: none;
+  }
+  .progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #ffffff;
+    border-radius: 999px;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
+    transition: width 0.2s ease;
+  }
+  .credits {
+    font-size: 12px;
+    color: #71717a;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 16px;
+    margin: 0;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+  <div class="loader-card">
+    <h1 class="brand">Kenzz</h1>
+    <p class="sub">PS4 14.00 GOLDHEN HOST BY KENZZ</p>
+    <div class="spinner"></div>
+    <p id="msgs">Initializing FW 14.00 Exploit...</p>
+    <div class="progress-wrap" id="pwrap">
+      <div class="progress-fill" id="pfill"></div>
+    </div>
+    <p class="credits">PS4 14.xx WebKit Host by Kenzz</p>
+  </div>
+
+<script>
+var msgs = document.getElementById("msgs");
+var pwrap = document.getElementById("pwrap");
+var pfill = document.getElementById("pfill");
+var isCaching = false;
+
+function launchExploit() {
+    msgs.innerHTML = "Loading GoldHEN FW 14.00...";
+    setTimeout(function() {
+        window.location.replace("raw13/jb.html");
+    }, 1000);
+}
+
+if (window.applicationCache) {
+    window.applicationCache.addEventListener("downloading", function() {
+        isCaching = true;
+        pwrap.style.display = "block";
+        msgs.innerHTML = "Installing Offline Cache: 0%";
+    });
+    window.applicationCache.addEventListener("progress", function(e) {
+        if (e.lengthComputable) {
+            var pct = Math.round((e.loaded / e.total) * 100);
+            pwrap.style.display = "block";
+            pfill.style.width = pct + "%";
+            msgs.innerHTML = "Installing Offline Cache: " + pct + "%";
+        }
+    });
+    window.applicationCache.addEventListener("cached", function() {
+        pwrap.style.display = "block";
+        pfill.style.width = "100%";
+        msgs.innerHTML = "Offline Cache Selesai (100%)! Membuka Exploit...";
+        setTimeout(launchExploit, 1200);
+    });
+    window.applicationCache.addEventListener("noupdate", function() {
+        launchExploit();
+    });
+    window.applicationCache.addEventListener("error", function() {
+        if (!isCaching) {
+            launchExploit();
+        } else {
+            msgs.innerHTML = "Gagal Cache! Cek daftar file di cache.manifest.";
+        }
+    });
+} else {
+    launchExploit();
+}
+
+setTimeout(function() {
+    if (!isCaching) {
+        launchExploit();
+    }
+}, 2500);
+</script>
+</body>
+</html>
