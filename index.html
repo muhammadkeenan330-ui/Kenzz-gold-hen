@@ -1,7 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" manifest="cache.manifest">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>PS4 14.00 GoldHEN Host by Kenzz</title>
 <style>
   * {
@@ -59,25 +62,8 @@
   #msgs {
     font-size: 17px;
     color: #f4f4f5;
-    margin: 0 0 16px 0;
+    margin: 0 0 24px 0;
     font-weight: 500;
-  }
-  .progress-wrap {
-    width: 100%;
-    height: 8px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 999px;
-    overflow: hidden;
-    margin: 0 auto 24px auto;
-    display: none;
-  }
-  .progress-fill {
-    width: 0%;
-    height: 100%;
-    background: #ffffff;
-    border-radius: 999px;
-    box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
-    transition: width 0.2s ease;
   }
   .credits {
     font-size: 12px;
@@ -94,66 +80,23 @@
     <h1 class="brand">Kenzz</h1>
     <p class="sub">PS4 14.00 GOLDHEN HOST BY KENZZ</p>
     <div class="spinner"></div>
-    <p id="msgs">Initializing FW 14.00 Exploit...</p>
-    <div class="progress-wrap" id="pwrap">
-      <div class="progress-fill" id="pfill"></div>
-    </div>
+    <p id="msgs">Menyiapkan WebKit Exploit FW 14.00...</p>
     <p class="credits">PS4 14.xx WebKit Host by Kenzz</p>
   </div>
 
 <script>
 var msgs = document.getElementById("msgs");
-var pwrap = document.getElementById("pwrap");
-var pfill = document.getElementById("pfill");
-var isCaching = false;
-var targetUrl = "raw13/jb.html?log=1&mem=1&slots=9100000&drain=12&hx1400=1&kv=1&fam=0&telemetry=0&stage3=1&stage4=1&stage5=1&stage6=1&stage7=1&stage8=1&stage9=1&stage10=1&goldhen=1&v=local-1";
 
-function launchExploit() {
-    msgs.innerHTML = "Loading GoldHEN FW 14.00...";
+// Menggunakan timestamp unik agar browser PS4 tidak mengambil cache lama
+var cacheBuster = Date.now();
+var targetUrl = "raw13/jb.html?log=1&mem=1&slots=9100000&drain=12&hx1400=1&kv=1&fam=0&telemetry=0&stage3=1&stage4=1&stage5=1&stage6=1&stage7=1&stage8=1&stage9=1&stage10=1&goldhen=1&v=" + cacheBuster;
+
+setTimeout(function() {
+    msgs.innerHTML = "Memuat GoldHEN Custom FW 14.00...";
     setTimeout(function() {
         window.location.replace(targetUrl);
     }, 1000);
-}
-
-if (window.applicationCache) {
-    window.applicationCache.addEventListener("downloading", function() {
-        isCaching = true;
-        pwrap.style.display = "block";
-        msgs.innerHTML = "Installing Offline Cache: 0%";
-    });
-    window.applicationCache.addEventListener("progress", function(e) {
-        if (e.lengthComputable) {
-            var pct = Math.round((e.loaded / e.total) * 100);
-            pwrap.style.display = "block";
-            pfill.style.width = pct + "%";
-            msgs.innerHTML = "Installing Offline Cache: " + pct + "%";
-        }
-    });
-    window.applicationCache.addEventListener("cached", function() {
-        pwrap.style.display = "block";
-        pfill.style.width = "100%";
-        msgs.innerHTML = "Offline Cache Selesai (100%)! Membuka Exploit...";
-        setTimeout(launchExploit, 1200);
-    });
-    window.applicationCache.addEventListener("noupdate", function() {
-        launchExploit();
-    });
-    window.applicationCache.addEventListener("error", function() {
-        if (!isCaching) {
-            launchExploit();
-        } else {
-            msgs.innerHTML = "Gagal Cache! Cek daftar file di cache.manifest.";
-        }
-    });
-} else {
-    launchExploit();
-}
-
-setTimeout(function() {
-    if (!isCaching) {
-        launchExploit();
-    }
-}, 2500);
+}, 1500);
 </script>
 </body>
 </html>
