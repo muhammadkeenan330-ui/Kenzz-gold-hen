@@ -1,0 +1,19 @@
+CACHE MANIFEST
+# v1 Kenzz FW 14
+
+CACHE:
+index.html
+raw13/core.js
+raw13/hen.bin
+raw13/hx1400_port.js
+raw13/hx_kevent.js
+raw13/hx_tables.js
+raw13/int64.js
+raw13/jb.html
+raw13/jb.js
+raw13/mem.js
+raw13/ps4_offsets.js
+raw13/rpc_worker.js
+
+NETWORK:
+*
